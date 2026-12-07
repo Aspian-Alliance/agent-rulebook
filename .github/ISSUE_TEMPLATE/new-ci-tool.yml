@@ -1,0 +1,27 @@
+name: Add CI / IaC Tool Protection Rule
+description: Propose a new built-in protected-file rule in src/pipeline-files.js
+labels: ["enhancement", "good first issue"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or Platform Name
+      placeholder: e.g., Terraform, Fly.io, Railway, Renovate, Helm
+    validations:
+      required: true
+  - type: textarea
+    id: globs
+    attributes:
+      label: File path globs to protect
+      placeholder: |
+        **/fly.toml
+        **/railway.json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why editing these files without review is risky
+      placeholder: Explain what tests, security controls, or deploy targets these files control.
+    validations:
+      required: true

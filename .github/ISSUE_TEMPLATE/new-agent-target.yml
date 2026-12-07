@@ -1,0 +1,24 @@
+name: Add Coding Agent Output Target
+description: Propose generating synchronized guardrails for another AI coding agent
+labels: ["enhancement", "good first issue"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Coding Agent Name
+      placeholder: e.g., Windsurf, Cline, Aider, Codex CLI, Roo Code, Gemini CLI
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Target file path(s) in repository
+      placeholder: e.g., .windsurfrules or .clinerules
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Expected format & official documentation link
+    validations:
+      required: true

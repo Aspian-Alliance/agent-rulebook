@@ -1,0 +1,11 @@
+name: Bug Report
+description: Report a bug or edge case (for security bypasses, use Private Vulnerability Reporting instead)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      placeholder: Include Node.js version, OS, rulebook JSON or CLI command, expected vs actual output.
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run unit, hook, taint, and CLI tests
+        run: npm test
+      - name: Verify live PreToolUse hook self-check
+        run: node bin/agent-rulebook.mjs verify-hook
+      - name: Verify dogfooded rulebook files have zero drift
+        run: node bin/agent-rulebook.mjs sync --check

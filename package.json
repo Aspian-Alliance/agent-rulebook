@@ -1,0 +1,59 @@
+{
+  "name": "agent-rulebook",
+  "version": "0.1.0",
+  "description": "One versioned rulebook that compiles into deterministic Claude Code PreToolUse hooks, AGENTS.md, Cursor rules, Copilot instructions, CI diff guards, and MCP prompt-injection taint boundaries. Zero dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Olanrewaju Bello <ola@aspianalliance.com>",
+  "homepage": "https://github.com/Aspian-Alliance/agent-rulebook#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aspian-Alliance/agent-rulebook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aspian-Alliance/agent-rulebook/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "pretooluse",
+    "mcp",
+    "ai-agents",
+    "agents-md",
+    "cursor-rules",
+    "copilot-instructions",
+    "prompt-injection",
+    "taint-tracking",
+    "guardrails",
+    "policy-as-code",
+    "change-control",
+    "ci-cd-security"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "agent-rulebook": "./bin/agent-rulebook.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./taint": {
+      "types": "./types/taint.d.ts",
+      "default": "./src/taint.js"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "action.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dogfood": "node bin/agent-rulebook.mjs verify-hook"
+  }
+}

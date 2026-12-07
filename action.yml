@@ -1,0 +1,93 @@
+name: 'Agent Rulebook Guard'
+description: 'Checks that AGENTS.md, Claude Code PreToolUse hooks, Cursor rules, and Copilot instructions match agent-rulebook.json and flags PRs touching protected CI or rulebook paths.'
+author: 'Aspian Alliance'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  config:
+    description: 'Path to agent-rulebook.json'
+    required: false
+    default: 'agent-rulebook.json'
+  check-sync:
+    description: 'Verify generated agent files match agent-rulebook.json without drift'
+    required: false
+    default: 'true'
+  check-diff:
+    description: 'Assess PR / commit diff paths against built-in CI protections and rulebook rules'
+    required: false
+    default: 'true'
+  base-ref:
+    description: 'Git base ref for diff check (defaults to PR base SHA or HEAD~1)'
+    required: false
+    default: ''
+  fail-on-protected:
+    description: 'Fail the check when protected paths are modified (set false for advisory mode)'
+    required: false
+    default: 'true'
+
+outputs:
+  rules-hash:
+    description: 'Canonical SHA-256 hash of the active rulebook'
+    value: ${{ steps.run.outputs.rules_hash }}
+  risk-floor:
+    description: 'Computed risk floor for the checked diff (READ or PROD_CHANGE)'
+    value: ${{ steps.run.outputs.risk_floor }}
+  protected-hits:
+    description: 'Number of protected path findings in the diff'
+    value: ${{ steps.run.outputs.protected_hits }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run agent-rulebook checks
+      id: run
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_CHECK_SYNC: ${{ inputs.check-sync }}
+        INPUT_CHECK_DIFF: ${{ inputs.check-diff }}
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+        INPUT_FAIL_ON_PROTECTED: ${{ inputs.fail-on-protected }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        CLI="$ACTION_PATH/bin/agent-rulebook.mjs"
+
+        if [ -f "$INPUT_CONFIG" ]; then
+          HASH=$(node "$CLI" hash --config "$INPUT_CONFIG")
+          echo "rules_hash=$HASH" >> "$GITHUB_OUTPUT"
+        else
+          echo "rules_hash=" >> "$GITHUB_OUTPUT"
+        fi
+
+        if [ "$INPUT_CHECK_SYNC" = "true" ] && [ -f "$INPUT_CONFIG" ]; then
+          node "$CLI" sync --config "$INPUT_CONFIG" --check
+        fi
+
+        if [ "$INPUT_CHECK_DIFF" = "true" ]; then
+          BASE="$INPUT_BASE_REF"
+          if [ -z "$BASE" ] && [ -n "$PR_BASE_SHA" ]; then
+            BASE="$PR_BASE_SHA"
+          fi
+          if [ -z "$BASE" ]; then
+            BASE="HEAD~1"
+          fi
+
+          set +e
+          JSON=$(node "$CLI" check-diff --config "$INPUT_CONFIG" --base "$BASE" --head HEAD --json)
+          CODE=$?
+          set -e
+
+          echo "$JSON"
+          RISK=$(node -e "const d = JSON.parse(process.argv[1]); console.log(d.riskFloor);" "$JSON")
+          HITS=$(node -e "const d = JSON.parse(process.argv[1]); console.log(d.reasons.length);" "$JSON")
+          echo "risk_floor=$RISK" >> "$GITHUB_OUTPUT"
+          echo "protected_hits=$HITS" >> "$GITHUB_OUTPUT"
+
+          if [ "$CODE" -ne 0 ] && [ "$INPUT_FAIL_ON_PROTECTED" = "true" ]; then
+            exit "$CODE"
+          fi
+        fi

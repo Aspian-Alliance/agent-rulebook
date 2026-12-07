@@ -48,6 +48,7 @@ Even with an empty `rules: []` array, `agent-rulebook` protects the files that c
 
 - **GitHub Actions** (`.github/workflows/**`, `.github/actions/**`, `**/action.yml`, `**/action.yaml`)
 - **GitHub review & dependency bots** (`CODEOWNERS`, `.github/CODEOWNERS`, `docs/CODEOWNERS`, `.github/dependabot.yml`)
+- **GitHub governance** (`SECURITY.md`, `.github/SECURITY.md`, `.github/rulesets/**`)
 - **GitLab CI, Bitbucket Pipelines, CircleCI, Azure Pipelines, Jenkins, Buildkite, AWS CodeBuild**
 - **Vercel & Netlify deploy configs** (`**/vercel.json`, `**/vercel.ts`, `**/netlify.toml`)
 - **AI agent guardrails & MCP configs** (`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/**`, `.cursor/rules/**`, `.cursorrules`, `.github/copilot-instructions.md`, `.mcp.json`, `agent-rulebook.json`)

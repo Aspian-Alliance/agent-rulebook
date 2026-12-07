@@ -1,5 +1,5 @@
 {
-  "name": "agent-rulebook",
+  "name": "aspian-rulebook",
   "version": "0.1.0",
   "description": "One versioned rulebook that compiles into deterministic Claude Code PreToolUse hooks, AGENTS.md, Cursor rules, Copilot instructions, CI diff guards, and MCP prompt-injection taint boundaries. Zero dependencies.",
   "license": "MIT",
@@ -32,7 +32,8 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "agent-rulebook": "./bin/agent-rulebook.mjs"
+    "aspian-rulebook": "bin/agent-rulebook.mjs",
+    "agent-rulebook": "bin/agent-rulebook.mjs"
   },
   "exports": {
     ".": {

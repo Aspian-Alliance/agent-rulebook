@@ -26,16 +26,16 @@ Markdown instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) are helpful co
 
 ```bash
 # 1. Initialize a rulebook and generate Claude Code hooks + AGENTS.md + Cursor + Copilot files
-npx agent-rulebook init --preset default
+npx aspian-rulebook init --preset default
 
 # 2. Smoke-test the generated Claude Code PreToolUse hook locally
-npx agent-rulebook verify-hook
+npx aspian-rulebook verify-hook
 
 # 3. Verify zero drift in CI
-npx agent-rulebook sync --check
+npx aspian-rulebook sync --check
 
 # 4. Assess changed paths in a branch or PR
-npx agent-rulebook check-diff --base origin/main --head HEAD
+npx aspian-rulebook check-diff --base origin/main --head HEAD
 ```
 
 Available presets: `default`, `strict`, `fintech`, `nextjs`. Add `--deny` to emit `permissionDecision: "deny"` instead of `"ask"` in the Claude Code hook.
@@ -90,7 +90,7 @@ import {
   decideStandardChange,
   generateAgentFiles,
   rulesHashOf,
-} from 'agent-rulebook';
+} from 'aspian-rulebook';
 
 const book = {
   schema: 'agent-rulebook/1',
@@ -122,10 +122,10 @@ const diff = assessDiff(['.github/workflows/ci.yml', 'src/payments/refund.ts'], 
 const files = generateAgentFiles(compiled);
 ```
 
-### MCP Taint & Prompt-Injection Guard (`agent-rulebook/taint`)
+### MCP Taint & Prompt-Injection Guard (`aspian-rulebook/taint`)
 
 ```js
-import { TaintGuard, wrapMcpToolHandler } from 'agent-rulebook/taint';
+import { TaintGuard, wrapMcpToolHandler } from 'aspian-rulebook/taint';
 
 const guard = new TaintGuard();
 guard.createSession('sess-1', 'agent-key-1');

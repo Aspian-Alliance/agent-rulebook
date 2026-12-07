@@ -44,8 +44,20 @@ $issues = @(
   @{ title = 'Add runnable example: @modelcontextprotocol/sdk server protected by TaintGuard'; body = 'Create an `examples/mcp-server/` directory showing a minimal Streamable HTTP / stdio MCP server wrapped with `wrapMcpToolHandler` and a README walkthrough.' }
 )
 
+$existing = @()
+$existingJson = gh issue list --repo $Repo --state all --limit 200 --json title 2>$null
+if ($LASTEXITCODE -eq 0 -and $existingJson) {
+  $existing = ($existingJson | ConvertFrom-Json) | ForEach-Object { $_.title }
+}
+
+$created = 0
 foreach ($issue in $issues) {
+  if ($existing -contains $issue.title) {
+    Write-Host "Skipping existing issue: $($issue.title)"
+    continue
+  }
   Write-Host "Creating issue: $($issue.title)"
   gh issue create --repo $Repo --title $issue.title --body $issue.body --label 'good first issue' --label 'help wanted' | Out-Null
+  $created++
 }
-Write-Host "Seeded $($issues.Count) issues on $Repo."
+Write-Host "Seeded $created new issue(s) on $Repo ($($issues.Count) total in catalog)."

@@ -57,6 +57,8 @@
       "Write(.claude/settings.local.json)",
       "Edit(.claude/hooks/**)",
       "Write(.claude/hooks/**)",
+      "Edit(.clinerules)",
+      "Write(.clinerules)",
       "Edit(.cursor/rules/**)",
       "Write(.cursor/rules/**)",
       "Edit(.cursorrules)",

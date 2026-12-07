@@ -104,6 +104,7 @@ export const PIPELINE_FILE_RULES = Object.freeze([
       '.claude/settings.json',
       '.claude/settings.local.json',
       '.claude/hooks/**',
+      '.clinerules',
       '.cursor/rules/**',
       '.cursorrules',
       '.github/copilot-instructions.md',

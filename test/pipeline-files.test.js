@@ -49,6 +49,7 @@ describe('pipeline files protection', () => {
     ['CLAUDE.md', 'agent-instructions'],
     ['.claude/settings.json', 'agent-instructions'],
     ['.claude/hooks/agent-rulebook.mjs', 'agent-instructions'],
+    ['.clinerules', 'agent-instructions'],
     ['.cursor/rules/agent-rulebook.mdc', 'agent-instructions'],
     ['.cursorrules', 'agent-instructions'],
     ['.github/copilot-instructions.md', 'agent-instructions'],

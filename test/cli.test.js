@@ -23,6 +23,7 @@ describe('agent-rulebook CLI end-to-end', () => {
       assert.ok(existsSync(join(dir, 'AGENTS.md')));
       assert.ok(existsSync(join(dir, '.claude', 'settings.json')));
       assert.ok(existsSync(join(dir, '.claude', 'hooks', 'agent-rulebook.mjs')));
+      assert.ok(existsSync(join(dir, '.clinerules')));
       assert.ok(existsSync(join(dir, '.cursor', 'rules', 'agent-rulebook.mdc')));
       assert.ok(existsSync(join(dir, '.github', 'copilot-instructions.md')));
 

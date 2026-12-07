@@ -1,6 +1,6 @@
 # agent-rulebook
 
-**One versioned rulebook that compiles into deterministic Claude Code `PreToolUse` hooks, `AGENTS.md`, Cursor rules, Copilot instructions, CI diff guards, and MCP prompt-injection taint boundaries.**
+**One versioned rulebook that compiles into deterministic Claude Code `PreToolUse` hooks, `AGENTS.md`, Cline rules, Cursor rules, Copilot instructions, CI diff guards, and MCP prompt-injection taint boundaries.**
 
 - **Zero runtime dependencies** (Node.js 20+ built-ins only)
 - **Deterministic & hash-stamped** (RFC 8785 canonical `sha256:` rules hash embedded in every generated file)
@@ -16,7 +16,7 @@ Markdown instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) are helpful co
 `agent-rulebook` fixes both problems from one `agent-rulebook.json`:
 
 1. **Deterministic Claude Code `PreToolUse` hook** (`.claude/hooks/agent-rulebook.mjs`) — zero network, runs locally before `Edit`, `Write`, `MultiEdit`, `NotebookEdit`, and `Bash` calls, intercepting edits to CI/CD configs, agent configs, protected paths, and dangerous shell commands.
-2. **Synchronized multi-agent configs** — generates byte-identical `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`, all stamped with the canonical `rulesHash`.
+2. **Synchronized multi-agent configs** — generates byte-identical `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.clinerules`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`, all stamped with the canonical `rulesHash`.
 3. **CI drift & diff enforcement** — `agent-rulebook sync --check` catches manual edits to generated guardrails, and `agent-rulebook check-diff` flags PRs touching protected CI or rulebook paths.
 4. **MCP prompt-injection taint guard (`agent-rulebook/taint`)** — per-session 128-bit random boundary tokens, recursive breakout stripping, secret redaction, and stateful session+key taint tracking so opening a new session never clears taint until a human clears it.
 
@@ -25,7 +25,7 @@ Markdown instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) are helpful co
 ## 30-second quickstart
 
 ```bash
-# 1. Initialize a rulebook and generate Claude Code hooks + AGENTS.md + Cursor + Copilot files
+# 1. Initialize a rulebook and generate Claude Code hooks + AGENTS.md + Cline + Cursor + Copilot files
 npx aspian-rulebook init --preset default
 
 # 2. Smoke-test the generated Claude Code PreToolUse hook locally
@@ -164,7 +164,7 @@ await deployProd({ image: 'app@sha256:...' }, { sessionId: 'sess-1' }); // throw
 
 Contributions are welcome and encouraged! Some of the highest-impact areas for first-time PRs:
 - Adding built-in protected path rules for more CI/IaC tools (Terraform, Pulumi, Helm, Fly.io, Railway, Render, Dockerfiles, Renovate, Biome, etc.)
-- Adding output targets for more coding agents (Codex CLI, Windsurf, Cline, Aider, Roo Code, Gemini CLI)
+- Adding output targets for more coding agents (Codex CLI, Windsurf, Aider, Roo Code, Gemini CLI)
 - Adding starter presets (`python-django`, `rails`, `rust-cargo`, `go-service`, `hipaa`, `soc2`)
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) and our [`good first issue`](https://github.com/Aspian-Alliance/agent-rulebook/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) list.

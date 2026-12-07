@@ -45,6 +45,17 @@ describe('prompt-injection boundary tokens & secret redaction', () => {
     assert.equal(looksSecret('hello-world'), false);
   });
 
+  it('redacts PyPI and Docker Hub personal access tokens', () => {
+    const syntheticPypi = `pypi-${'AgEIcHlwaS5vcmc'}${'a1b2c3d4e5f6g7h8'}`;
+    const syntheticDocker = `dckr_pat_${'a1b2c3d4e5f6g7h8i9j0'}`;
+    const cleaned = redactText(`twine=${syntheticPypi} docker=${syntheticDocker}`);
+    assert.ok(!cleaned.includes(syntheticPypi));
+    assert.ok(!cleaned.includes(syntheticDocker));
+    assert.ok(cleaned.includes(REDACTED));
+    assert.equal(looksSecret(syntheticPypi), true);
+    assert.equal(looksSecret(syntheticDocker), true);
+  });
+
   it('generates distinct 128-bit hex boundary tokens', () => {
     const a = newBoundaryToken();
     const b = newBoundaryToken();

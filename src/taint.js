@@ -31,6 +31,8 @@ const PATTERNS = [
   [/\bxox[abprs]-[0-9A-Za-z-]{10,}/g, REDACTED], // Slack tokens
   [/\bAIza[0-9A-Za-z_-]{30,}/g, REDACTED], // Google API key
   [/\b(?:hvs|hvb|s)\.[0-9A-Za-z]{20,}/g, REDACTED], // Vault / OpenBao tokens
+  [/\bpypi-[0-9A-Za-z_-]{16,}/g, REDACTED], // PyPI API tokens
+  [/\bdckr_pat_[0-9A-Za-z_-]{16,}/g, REDACTED], // Docker Hub personal access tokens
   [/\b(Bearer|Basic|Token)\s+[A-Za-z0-9._~+/=-]{6,}/gi, (_m, scheme) => `${scheme} ${REDACTED}`],
   [/([a-z][a-z0-9+.-]*:\/\/[^:/\s@]+):([^@/\s]+)@/gi, (_m, prefix) => `${prefix}:${REDACTED}@`], // URL credentials
   [

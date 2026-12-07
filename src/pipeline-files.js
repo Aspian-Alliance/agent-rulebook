@@ -41,6 +41,12 @@ export const PIPELINE_FILE_RULES = Object.freeze([
     globs: ['codeowners', '.github/codeowners', 'docs/codeowners'],
   },
   {
+    id: 'github-governance',
+    tool: 'GitHub',
+    role: 'defines repository security policies and branch protection rulesets',
+    globs: ['security.md', '.github/security.md', '.github/rulesets/**'],
+  },
+  {
     id: 'gitlab-ci',
     tool: 'GitLab CI',
     role: 'is a GitLab CI pipeline',

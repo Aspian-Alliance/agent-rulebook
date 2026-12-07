@@ -30,6 +30,9 @@ describe('pipeline files protection', () => {
     ['CODEOWNERS', 'codeowners'],
     ['.github/CODEOWNERS', 'codeowners'],
     ['docs/CODEOWNERS', 'codeowners'],
+    ['SECURITY.md', 'github-governance'],
+    ['.github/SECURITY.md', 'github-governance'],
+    ['.github/rulesets/main.json', 'github-governance'],
     ['.gitlab-ci.yml', 'gitlab-ci'],
     ['services/api/.gitlab-ci.yml', 'gitlab-ci'],
     ['.gitlab/ci/test.yml', 'gitlab-ci'],
@@ -70,6 +73,7 @@ describe('pipeline files protection', () => {
     'README.md',
     'src/codeowners.ts',
     'docs/agents.md.bak',
+    'docs/SECURITY.md',
   ];
 
   for (const path of ordinaryCases) {

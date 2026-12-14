@@ -16,7 +16,7 @@ Markdown instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) are helpful co
 `agent-rulebook` fixes both problems from one `agent-rulebook.json`:
 
 1. **Deterministic Claude Code `PreToolUse` hook** (`.claude/hooks/agent-rulebook.mjs`) — zero network, runs locally before `Edit`, `Write`, `MultiEdit`, `NotebookEdit`, and `Bash` calls, intercepting edits to CI/CD configs, agent configs, protected paths, and dangerous shell commands.
-2. **Synchronized multi-agent configs** — generates byte-identical `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`, all stamped with the canonical `rulesHash`.
+2. **Synchronized multi-agent configs** — generates byte-identical `AGENTS.md`, `GEMINI.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`, all stamped with the canonical `rulesHash`.
 3. **CI drift & diff enforcement** — `agent-rulebook sync --check` catches manual edits to generated guardrails, and `agent-rulebook check-diff` flags PRs touching protected CI or rulebook paths.
 4. **MCP prompt-injection taint guard (`agent-rulebook/taint`)** — per-session 128-bit random boundary tokens, recursive breakout stripping, secret redaction, and stateful session+key taint tracking so opening a new session never clears taint until a human clears it.
 

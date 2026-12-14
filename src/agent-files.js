@@ -232,6 +232,7 @@ export function generateAgentFiles(compiled, options = {}) {
 
   return {
     'AGENTS.md': md,
+    'GEMINI.md': md,
     '.claude/settings.json': `${JSON.stringify(settings, null, 2)}\n`,
     '.claude/hooks/agent-rulebook.mjs': claudeHook(compiled, { decision: options.hookDecision }),
     '.cursor/rules/agent-rulebook.mdc': `---\ndescription: Repository rulebook ${compiled.name} v${compiled.version} (${compiled.rulesHash})\nalwaysApply: true\n---\n${header(compiled, (s) => `<!-- ${s} -->`)}\n\n${rules}\n`,

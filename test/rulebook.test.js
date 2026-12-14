@@ -101,13 +101,14 @@ describe('rulebook evaluate-first governance & provenance', () => {
 describe('generated multi-agent files & live Claude Code PreToolUse hook', () => {
   const files = generateAgentFiles(v2);
 
-  it('generates all 5 synchronized files embedding the canonical rulesHash', () => {
+  it('generates all 6 synchronized files embedding the canonical rulesHash', () => {
     assert.deepEqual(Object.keys(files).sort(), [
       '.claude/hooks/agent-rulebook.mjs',
       '.claude/settings.json',
       '.cursor/rules/agent-rulebook.mdc',
       '.github/copilot-instructions.md',
       'AGENTS.md',
+      'GEMINI.md',
     ]);
     for (const [path, text] of Object.entries(files)) {
       if (path.endsWith('.json')) continue;

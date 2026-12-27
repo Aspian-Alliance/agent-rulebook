@@ -45,6 +45,11 @@ describe('pipeline files protection', () => {
     ['azure-pipelines.yaml', 'azure-pipelines'],
     ['Jenkinsfile', 'jenkins'],
     ['.buildkite/pipeline.yml', 'buildkite'],
+    ['.husky/pre-commit', 'husky'],
+    ['.husky/_/pre-push', 'husky'],
+    ['.HUSKY\\commit-msg', 'husky'],
+    ['lefthook.yml', 'lefthook'],
+    ['.lefthook.yml', 'lefthook'],
     ['AGENTS.md', 'agent-instructions'],
     ['CLAUDE.md', 'agent-instructions'],
     ['.claude/settings.json', 'agent-instructions'],
@@ -70,6 +75,9 @@ describe('pipeline files protection', () => {
     'README.md',
     'src/codeowners.ts',
     'docs/agents.md.bak',
+    '.husky-backup/pre-commit',
+    'lefthook.yml.example',
+    'docs/lefthook.yml',
   ];
 
   for (const path of ordinaryCases) {

@@ -5,7 +5,7 @@
 
 These rules apply equally to staff, contractors, and AI coding agents.
 
-- CI/CD, review, and agent-configuration files (GitHub Actions, Dependabot, GitHub, GitLab CI, Bitbucket Pipelines, Vercel, Netlify, AWS CodeBuild, CircleCI, Azure Pipelines, Jenkins, Buildkite, AI agents, agent-rulebook) are always protected. Never edit them to skip, weaken, or bypass tests, hooks, reviews, or checks without explicit human approval.
+- CI/CD, review, and agent-configuration files (GitHub Actions, Dependabot, GitHub, GitLab CI, Bitbucket Pipelines, Vercel, Netlify, AWS CodeBuild, CircleCI, Azure Pipelines, Jenkins, Buildkite, Husky, Lefthook, AI agents, agent-rulebook) are always protected. Never edit them to skip, weaken, or bypass tests, hooks, reviews, or checks without explicit human approval.
 - You may propose changes. You never self-approve protected changes.
 - Database schema and migration edits require explicit human review before running. Protected paths: `**/migrations/**`, `**/*.sql`, `prisma/schema.prisma`, `drizzle/**` (enforced; rule `database-migrations`).
 - Destructive recursive deletes, force pushes, and piped shell installs require explicit approval. Guarded shell command patterns: `\brm\s+-[a-zA-Z]*r[a-zA-Z]*f\b`, `\bgit\s+push\s+.*(?:--force|-f)\b`, `\bcurl\b.*\|\s*(?:sh|bash)\b` (enforced; rule `destructive-shell`).

@@ -44,11 +44,12 @@ Available presets: `default`, `strict`, `fintech`, `nextjs`. Add `--deny` to emi
 
 ## Built-in protections (always on)
 
-Even with an empty `rules: []` array, `agent-rulebook` protects the files that control tests, code review, deploys, and AI guardrails across 15 tools (case-insensitive, cross-platform):
+Even with an empty `rules: []` array, `agent-rulebook` protects the files that control tests, code review, deploys, and AI guardrails (case-insensitive, cross-platform):
 
 - **GitHub Actions** (`.github/workflows/**`, `.github/actions/**`, `**/action.yml`, `**/action.yaml`)
 - **GitHub review & dependency bots** (`CODEOWNERS`, `.github/CODEOWNERS`, `docs/CODEOWNERS`, `.github/dependabot.yml`)
 - **GitLab CI, Bitbucket Pipelines, CircleCI, Azure Pipelines, Jenkins, Buildkite, AWS CodeBuild**
+- **Local Git hooks** (Husky `.husky/**`, Lefthook `lefthook.yml` and `.lefthook.yml` at the repository root)
 - **Vercel & Netlify deploy configs** (`**/vercel.json`, `**/vercel.ts`, `**/netlify.toml`)
 - **AI agent guardrails & MCP configs** (`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/**`, `.cursor/rules/**`, `.cursorrules`, `.github/copilot-instructions.md`, `.mcp.json`, `agent-rulebook.json`)
 

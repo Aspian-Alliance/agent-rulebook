@@ -95,6 +95,18 @@ export const PIPELINE_FILE_RULES = Object.freeze([
     globs: ['.buildkite/**'],
   },
   {
+    id: 'husky',
+    tool: 'Husky',
+    role: 'controls a local Git hook that can run checks before a commit or push',
+    globs: ['.husky/**'],
+  },
+  {
+    id: 'lefthook',
+    tool: 'Lefthook',
+    role: 'configures the commands that local Git hooks run',
+    globs: ['lefthook.yml', '.lefthook.yml'],
+  },
+  {
     id: 'agent-instructions',
     tool: 'AI agents',
     role: 'tells AI agents which rules to follow and guards their edits',

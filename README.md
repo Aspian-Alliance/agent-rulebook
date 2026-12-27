@@ -3,7 +3,7 @@
 **One versioned rulebook that compiles into deterministic Claude Code `PreToolUse` hooks, `AGENTS.md`, Cursor rules, Copilot instructions, CI diff guards, and MCP prompt-injection taint boundaries.**
 
 - **Zero runtime dependencies** (Node.js 20+ built-ins only)
-- **Deterministic & hash-stamped** (RFC 8785 canonical `sha256:` rules hash embedded in every generated file)
+- **Deterministic & hash-stamped** (RFC 8785 canonical `sha256:` rules hash stamped into the generated Markdown, Cursor, and hook files)
 - **Same rules for humans, contractors, and AI coding agents**
 - **MIT licensed**
 
@@ -16,9 +16,9 @@ Markdown instructions (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`) are helpful co
 `agent-rulebook` fixes both problems from one `agent-rulebook.json`:
 
 1. **Deterministic Claude Code `PreToolUse` hook** (`.claude/hooks/agent-rulebook.mjs`) — zero network, runs locally before `Edit`, `Write`, `MultiEdit`, `NotebookEdit`, and `Bash` calls, intercepting edits to CI/CD configs, agent configs, protected paths, and dangerous shell commands.
-2. **Synchronized multi-agent configs** — generates byte-identical `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`, all stamped with the canonical `rulesHash`.
+2. **Synchronized multi-agent configs** — generates `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/agent-rulebook.mjs`, `.cursor/rules/agent-rulebook.mdc`, and `.github/copilot-instructions.md`. The same rulebook always produces the same bytes. Every file except `.claude/settings.json` (plain JSON, no comments) carries the canonical `rulesHash`; `sync --check` compares all five.
 3. **CI drift & diff enforcement** — `agent-rulebook sync --check` catches manual edits to generated guardrails, and `agent-rulebook check-diff` flags PRs touching protected CI or rulebook paths.
-4. **MCP prompt-injection taint guard (`agent-rulebook/taint`)** — per-session 128-bit random boundary tokens, recursive breakout stripping, secret redaction, and stateful session+key taint tracking so opening a new session never clears taint until a human clears it.
+4. **MCP prompt-injection taint guard (`aspian-rulebook/taint`)** — per-session 128-bit random boundary tokens, recursive breakout stripping, secret redaction, and stateful session+key taint tracking so opening a new session never clears taint until a human clears it.
 
 ---
 
@@ -38,13 +38,15 @@ npx aspian-rulebook sync --check
 npx aspian-rulebook check-diff --base origin/main --head HEAD
 ```
 
-Available presets: `default`, `strict`, `fintech`, `nextjs`. Add `--deny` to emit `permissionDecision: "deny"` instead of `"ask"` in the Claude Code hook.
+Available presets: `default`, `strict`, `fintech`, `nextjs`. Add `--deny` to emit `permissionDecision: "deny"` instead of `"ask"` in the Claude Code hook. The choice is not saved in `agent-rulebook.json`, so pass `--deny` to every later `sync` and `sync --check` too. The GitHub Action below has no `--deny` input yet: set `check-sync: 'false'` there and run `sync --check --deny` as its own step.
+
+> **Package name:** on npm this project is `aspian-rulebook`. It also installs an `agent-rulebook` command, which is the name used in the CLI help and generated file headers. Without a local install, use `npx aspian-rulebook`: the npm package called `agent-rulebook` is an unrelated project.
 
 ---
 
 ## Built-in protections (always on)
 
-Even with an empty `rules: []` array, `agent-rulebook` protects the files that control tests, code review, deploys, and AI guardrails across 15 tools (case-insensitive, cross-platform):
+Even with an empty `rules: []` array, `agent-rulebook` protects the files that control tests, code review, deploys, and AI guardrails (case-insensitive, cross-platform):
 
 - **GitHub Actions** (`.github/workflows/**`, `.github/actions/**`, `**/action.yml`, `**/action.yaml`)
 - **GitHub review & dependency bots** (`CODEOWNERS`, `.github/CODEOWNERS`, `docs/CODEOWNERS`, `.github/dependabot.yml`)
@@ -155,7 +157,8 @@ await deployProd({ image: 'app@sha256:...' }, { sessionId: 'sess-1' }); // throw
 
 ## Honest scope & limitations
 
-- **Local hooks are defense in depth, not a server-side security boundary.** A user or compromised environment with write access to the local machine can bypass local hooks. Pair local hooks with CI checks (like the included GitHub Action), branch protection, and—for regulated production deployments—server-side change approval bound to immutable artifact hashes (which is what [Aspian Cloud](https://cloud.aspianalliance.com) provides).
+- **Local hooks are defense in depth, not a server-side security boundary.** A user or compromised environment with write access to the local machine can bypass local hooks. Pair local hooks with CI checks (like the included GitHub Action), branch protection, and—for regulated production deployments—server-side change approval bound to immutable artifact hashes (the problem [Aspian Cloud](https://cloud.aspianalliance.com) is being built to solve).
+- **Taint state lives in memory.** `TaintGuard` tracks sessions and agent keys inside one process. A restart, or a second `TaintGuard` instance, starts untainted, and the caller is trusted to set `humanApproved` honestly.
 - **Bash inspection is heuristic.** The generated `PreToolUse` hook catches explicit shell commands and redirects targeting protected paths, plus any custom `blocked_commands` regex rules, but cannot statically parse arbitrary obfuscated shell scripts. Always enforce protected paths on the git diff in CI.
 
 ---

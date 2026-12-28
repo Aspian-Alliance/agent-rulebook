@@ -19,7 +19,7 @@ One versioned rulebook -> deterministic Claude Code PreToolUse hooks, AGENTS.md,
 Cursor rules, Copilot instructions, and CI diff guards. Zero dependencies.
 
 Usage:
-  agent-rulebook init [--preset default|strict|fintech|nextjs] [--name <slug>] [--author <handle>] [--force] [--deny]
+  agent-rulebook init [--preset default|strict|fintech|nextjs|helm] [--name <slug>] [--author <handle>] [--force] [--deny]
   agent-rulebook sync [--config <path>] [--check] [--deny] [--json]
   agent-rulebook check-diff [--config <path>] [--base <ref>] [--head <ref>] [--paths <p1,p2>] [--json]
   agent-rulebook verify-hook [--config <path>] [--deny]

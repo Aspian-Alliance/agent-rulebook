@@ -5,7 +5,7 @@ import { RULEBOOK_SCHEMA } from './rulebook.js';
 
 /**
  * Builds a ready-to-use rulebook JSON object for a preset.
- * @param {'default' | 'strict' | 'fintech' | 'nextjs'} preset
+ * @param {'default' | 'strict' | 'fintech' | 'nextjs' | 'helm'} preset
  * @param {{ name?: string; author?: string }} [options={}]
  */
 export function createPresetRulebook(preset = 'default', options = {}) {
@@ -130,7 +130,25 @@ export function createPresetRulebook(preset = 'default', options = {}) {
       ];
       return base;
 
+    case 'helm':
+      // Chart roots can be anywhere in a monorepo. This opt-in preset protects
+      // their conventional filenames and directories without guessing chart roots.
+      base.rules = [
+        ...createPresetRulebook('default', options).rules,
+        {
+          id: 'helm-chart-config',
+          kind: 'protected_paths',
+          mode: 'BLOCK',
+          paths: [
+            '**/Chart.yaml', '**/Chart.lock', '**/values*.yaml', '**/values*.yml',
+            '**/values.schema.json', '**/templates/**', '**/crds/**',
+          ],
+          reason: 'Helm charts, release values, templates, and CRDs change Kubernetes deployments and require explicit human review.',
+        },
+      ];
+      return base;
+
     default:
-      throw new Error(`Unknown preset "${preset}". Choose one of: default, strict, fintech, nextjs`);
+      throw new Error(`Unknown preset "${preset}". Choose one of: default, strict, fintech, nextjs, helm`);
   }
 }

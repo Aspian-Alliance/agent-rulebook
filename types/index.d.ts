@@ -144,7 +144,7 @@ export declare function generateAgentFiles(
 ): Record<string, string>;
 
 export declare function createPresetRulebook(
-  preset?: 'default' | 'strict' | 'fintech' | 'nextjs',
+  preset?: 'default' | 'strict' | 'fintech' | 'nextjs' | 'helm',
   options?: { name?: string; author?: string },
 ): Rulebook;
 

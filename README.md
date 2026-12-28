@@ -38,7 +38,9 @@ npx aspian-rulebook sync --check
 npx aspian-rulebook check-diff --base origin/main --head HEAD
 ```
 
-Available presets: `default`, `strict`, `fintech`, `nextjs`. Add `--deny` to emit `permissionDecision: "deny"` instead of `"ask"` in the Claude Code hook.
+Available presets: `default`, `strict`, `fintech`, `nextjs`, `helm`. Add `--deny` to emit `permissionDecision: "deny"` instead of `"ask"` in the Claude Code hook.
+
+Use `npx agent-rulebook init --preset helm` for repositories deploying Helm charts. It retains the default protections and requires review for Chart.yaml, Chart.lock, values YAML files, values.schema.json, and files under templates/ or crds/ at any depth. Matching is intentionally path-based (so similarly named non-Helm templates are also protected in this opt-in preset).
 
 ---
 
